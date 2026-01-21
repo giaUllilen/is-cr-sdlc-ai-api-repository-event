@@ -58,14 +58,16 @@ export const contextServerMiddleware = (server: Server) => {
 
 export const responseHeadersMiddleware = (server: Server) => {
     server.ext('onPreResponse', (request, h) => {
-        const ctx = (request.app as ContextRequestApplicationState).context
+        const ctx = (request.app as ContextRequestApplicationState).context;
         const response = request.response as ResponseObject;
-        if (response && response.header) {
+        
+        // Solo agregar headers si el response tiene el método header disponible
+        // y si existe un contexto válido
+        if (response && typeof response.header === 'function' && ctx) {
             response.header(transactionIDHeader, ctx.transactionId);
             response.header(applicationIDHeader, ctx.applicationId);
-        } else {
-            console.log("No response header")
         }
+        
         return h.continue;
     });
 };

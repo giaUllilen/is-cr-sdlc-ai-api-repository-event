@@ -3,6 +3,16 @@ import { Request, ResponseToolkit } from '@hapi/hapi';
 import { PrExecutionEntity, PullRequest, Repository, User, GitRef } from '../../src/entities/pr-execution.entity';
 import { Context, ContextRequestApplicationState } from '../../src/middleware/context';
 
+// Mock del database (debe estar ANTES de importar el controller)
+jest.mock('../../src/utils/database', () => ({
+    dataSource: {
+        getRepository: jest.fn(),
+        isInitialized: true
+    },
+    connectToDatabase: jest.fn(),
+    checkConnection: jest.fn(() => 'OK')
+}));
+
 // Mock del service
 jest.mock('../../src/services/pr-execution.service');
 jest.mock('../../src/publisher/impl/topic-publisher-pubsub');

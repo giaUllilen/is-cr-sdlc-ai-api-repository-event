@@ -16,7 +16,8 @@ jest.mock('../../src/utils/logger', () => ({
 
 // Mock de environment
 jest.mock('../../src/utils/environment', () => ({
-    TARGET_BRANCHES: 'dev|test|main'
+    TARGET_BRANCHES: 'dev|test|main',
+    ORIGIN_BRANCHES_EXCLUDED: 'hotfix|release'
 }));
 
 describe('PrExecutionService', () => {
@@ -59,7 +60,11 @@ describe('PrExecutionService', () => {
             id: 123,
             name: 'test-repo',
             full_name: 'org/test-repo',
-            clone_url: 'https://github.com/org/test-repo.git'
+            clone_url: 'https://github.com/org/test-repo.git',
+            owner: {
+                login: 'org',
+                id: 456
+            } as User
         } as Repository;
 
         const mockGitRef: GitRef = {

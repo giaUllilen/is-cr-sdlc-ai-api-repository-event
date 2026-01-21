@@ -51,6 +51,7 @@ describe('TopicPublisherPubSub', () => {
                 prBaseSha: 'def456',
                 prUser: 'testuser',
                 repoName: 'repo',
+                repoOwner: 'test',
                 prValidationId: 1,
                 targetBranch: 'main'
             };
@@ -82,6 +83,7 @@ describe('TopicPublisherPubSub', () => {
                 prBaseSha: 'def456',
                 prUser: 'testuser',
                 repoName: 'repo',
+                repoOwner: 'test',
                 prValidationId: 1
             };
 
@@ -185,6 +187,7 @@ describe('TopicPublisherPubSub', () => {
                 prBaseSha: 'base456',
                 prUser: 'testuser',
                 repoName: 'repo',
+                repoOwner: 'test',
                 prValidationId: 10
             };
 

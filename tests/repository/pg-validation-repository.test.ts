@@ -58,11 +58,11 @@ describe('PGValidationRepository', () => {
     describe('saveValidation', () => {
         it('debe guardar una validación exitosamente', async () => {
             const mockCreatedValidation: Partial<PrValidationModel> = {
-                repository_name: 'org/test-repo',
+                repositoryName: 'org/test-repo',
                 publisher: 'testuser',
-                origin_branch: 'feature-branch',
-                target_branch: 'main',
-                pr_number: 456
+                originBranch: 'feature-branch',
+                targetBranch: 'main',
+                prNumber: 456
             };
 
             const mockSavedValidation: PrValidationModel = {
@@ -80,11 +80,11 @@ describe('PGValidationRepository', () => {
             expect(result.message).toBe('Registro de PR validation creado exitosamente');
             expect(mockRepository.create).toHaveBeenCalledWith(
                 expect.objectContaining({
-                    repository_name: 'org/test-repo',
+                    repositoryName: 'org/test-repo',
                     publisher: 'testuser',
-                    origin_branch: 'feature-branch',
-                    target_branch: 'main',
-                    pr_number: 456
+                    originBranch: 'feature-branch',
+                    targetBranch: 'main',
+                    prNumber: 456
                 })
             );
             expect(mockRepository.save).toHaveBeenCalledWith(mockCreatedValidation);
@@ -113,7 +113,7 @@ describe('PGValidationRepository', () => {
             expect(result.message).toContain('String error');
         });
 
-        it('debe incluir validation_created_at en los datos guardados', async () => {
+        it('debe incluir validationCreatedAt en los datos guardados', async () => {
             const mockCreatedValidation = { id: 1 };
             mockRepository.create.mockReturnValue(mockCreatedValidation);
             mockRepository.save.mockResolvedValue({ ...mockCreatedValidation, id: 1 });
@@ -122,7 +122,7 @@ describe('PGValidationRepository', () => {
 
             expect(mockRepository.create).toHaveBeenCalledWith(
                 expect.objectContaining({
-                    validation_created_at: expect.any(Date)
+                    validationCreatedAt: expect.any(Date)
                 })
             );
         });
@@ -135,13 +135,15 @@ describe('PGValidationRepository', () => {
             await repository.saveValidation(mockValidationToSave);
 
             expect(mockRepository.create).toHaveBeenCalledWith({
-                repository_name: 'org/test-repo',
+                repositoryName: 'org/test-repo',
                 publisher: 'testuser',
-                origin_branch: 'feature-branch',
-                target_branch: 'main',
-                validation_created_at: expect.any(Date),
-                pr_created_at: mockValidationToSave.prDate,
-                pr_number: 456
+                originBranch: 'feature-branch',
+                targetBranch: 'main',
+                validationCreatedAt: expect.any(Date),
+                prCreatedAt: mockValidationToSave.prDate,
+                prNumber: 456,
+                status: 'PENDIENTE',
+                transactionId: mockContext.transactionId
             });
         });
     });
